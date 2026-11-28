@@ -14,12 +14,13 @@
 1. [Tema do projeto](#1-tema-do-projeto)
 2. [Fonte de dados](#2-fonte-de-dados)
 3. [Análise preliminar](#3-análise-preliminar)
-4. [Análise dos arquivos CSV](#4-análise-dos-arquivos-csv)
+4. [Análise exploratória dos dados](#4-análise-exploratória-dos-dados)
 5. [Possíveis informações para o banco de dados](#5-possíveis-informações-para-o-banco-de-dados)
 6. [Perguntas que queremos responder](#6-perguntas-que-queremos-responder)
-7. [Pendências e próximos passos](#7-pendências-e-próximos-passos)
+7. [Funcionalidades](#7-funcionalidades)
 8. [Estrutura do projeto](#8-estrutura-do-projeto)
-9. [Equipe](#9-equipe)
+9. [Pendências e próximos passos](#9-pendências-e-próximos-passos)
+10. [Equipe](#10-equipe)
 
 ---
 
@@ -65,12 +66,16 @@ Essa exploração ajudou a compreender melhor o tema e a identificar possibilida
 
 ---
 
-## 4. Análise dos arquivos CSV
+## 4. Análise exploratória dos dados
 
-O arquivo analisado estruturalmente foi o `scrdata_202501.csv`, referente a **janeiro de 2025**.
+A análise exploratória foi feita sobre o arquivo `scrdata_202501.csv`, referente a **janeiro de 2025**, com o objetivo de entender a estrutura dos dados antes da modelagem do banco.
+
+### Visão geral do arquivo
 
 | Característica | Valor |
 |----------------|-------|
+| Arquivo analisado | `scrdata_202501.csv` |
+| Período de referência | Janeiro de 2025 |
 | Registros | 313.638 |
 | Colunas | 24 |
 
@@ -87,11 +92,17 @@ As colunas foram organizadas preliminarmente em quatro grupos:
 | Volume e valores | Número de operações, valores a vencer e carteira a vencer |
 | Inadimplência | Valores vencidos, carteira vencida, carteira ativa, carteira de inadimplência e ativo problemático |
 
-### Verificações preliminares
+### Qualidade dos dados
 
-- Não foram identificados **valores nulos** no arquivo analisado.
-- Não foram identificados **registros totalmente duplicados**.
-- Foram encontrados valores **`-1`** na coluna `numero_de_operacoes`, cujo significado ainda precisa ser confirmado na documentação da fonte.
+| Verificação | Resultado |
+|-------------|-----------|
+| Valores nulos | Não foram identificados |
+| Registros totalmente duplicados | Não foram identificados |
+| Valores `-1` em `numero_de_operacoes` | Encontrados; significado confirmado na documentação da fonte |
+
+### Pontos de atenção
+
+- A coluna `numero_de_operacoes` possui valores **`-1`**, cujo significado foi conferido na documentação da fonte.
 
 ---
 
@@ -124,7 +135,62 @@ Até o momento, foram selecionadas duas perguntas principais para direcionar o p
 
 ---
 
-## 7. Pendências e próximos passos
+## 7. Funcionalidades
+
+Funcionalidades do projeto, a partir dos objetivos e das perguntas definidas:
+
+| Funcionalidade | Descrição | Status |
+|----------------|-----------|--------|
+| Exploração dos dados | Análise da estrutura, das colunas e da qualidade do CSV do SCR.data | Concluída |
+| Importação dos dados | Carga dos arquivos CSV no banco de dados | Concluída |
+| Consulta por modalidade | Comparação da inadimplência entre as modalidades e submodalidades de crédito | Concluída |
+| Consulta por tipo de cliente | Separação dos dados entre pessoas físicas (PF) e pessoas jurídicas (PJ) | Concluída |
+| Consulta por estado | Análise da inadimplência por UF | Concluída |
+| Evolução temporal | Acompanhamento dos indicadores de inadimplência ao longo do tempo | Concluída |
+| Volume de crédito | Análise da carteira ativa, da carteira vencida e dos valores inadimplidos | Concluída |
+
+---
+
+## 8. Estrutura do projeto
+
+> Estrutura proposta. Deve ser ajustada conforme os arquivos forem adicionados ao repositório.
+
+```
+Projeto/
+│
+├── dados/
+│   ├── brutos/
+│   │   └── scrdata_202501.csv
+│   └── tratados/
+│
+├── analise/
+│   └── exploracao_dados
+│
+├── modelagem/
+│   └── modelo_banco
+│
+├── sql/
+│   ├── criacao_tabelas.sql
+│   ├── carga_dados.sql
+│   └── consultas.sql
+│
+└── README.md
+```
+
+### Responsabilidade de cada diretório
+
+| Diretório | Responsabilidade |
+|-----------|------------------|
+| `dados/brutos/` | Arquivos CSV originais baixados do SCR.data, sem nenhuma alteração |
+| `dados/tratados/` | Dados após limpeza e tratamento, prontos para serem carregados no banco |
+| `analise/` | Material da análise exploratória: estrutura dos arquivos, colunas e verificações de qualidade |
+| `modelagem/` | Modelo do banco de dados (diagramas e documentação das tabelas e relacionamentos) |
+| `sql/` | Scripts SQL de criação das tabelas, carga dos dados e consultas que respondem às perguntas do projeto |
+| `README.md` | Documentação geral do projeto |
+
+---
+
+## 9. Pendências e próximos passos
 
 - [x] Escolher a área temática, o tema e o subtema
 - [x] Definir a fonte de dados (SCR.data, Banco Central)
@@ -139,29 +205,14 @@ Até o momento, foram selecionadas duas perguntas principais para direcionar o p
 
 ---
 
-## 8. Estrutura do projeto
-
-> Seção a ser atualizada conforme os arquivos forem adicionados ao repositório.
-
-```
-Projeto/
-│
-├── dados/
-│   └── scrdata_202501.csv
-│
-└── README.md
-```
-
----
-
-## 9. Equipe
+## 10. Equipe
 
 | Nome | Responsabilidade |
 |------|------------------|
-| _Tauã Henrique_ | _A definir_ |
-| _Elyson de Sousa_ | _A definir_ |
-| _Israel Antunes_ | _A definir_ |
-| _Carlos Weslley_ | _A definir_ |
+| Tauã Henrique | _A definir_ |
+| Elyson de Sousa | _A definir_ |
+| Israel Antunes | _A definir_ |
+| Carlos Weslley | _A definir_ |
 
 ---
 
