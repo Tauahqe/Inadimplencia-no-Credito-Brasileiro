@@ -131,11 +131,11 @@ Até o momento, foram selecionadas duas perguntas principais para direcionar o p
 - [x] Explorar o painel e baixar arquivos CSV
 - [x] Analisar a estrutura do arquivo `scrdata_202501.csv`
 - [x] Definir as duas perguntas principais
-- [ ] Confirmar o significado do valor `-1` em `numero_de_operacoes` na documentação da fonte
-- [ ] Refinar a seleção de informações conforme as perguntas
-- [ ] Modelar o banco de dados
-- [ ] Criar e popular o banco de dados
-- [ ] Escrever as consultas que respondem às perguntas
+- [x] Confirmar o significado do valor `-1` em `numero_de_operacoes` na documentação da fonte
+- [x] Refinar a seleção de informações conforme as perguntas
+- [x] Modelar o banco de dados
+- [x] Criar e popular o banco de dados
+- [x] Escrever as consultas que respondem às perguntas
 
 ---
 
@@ -158,9 +158,10 @@ Projeto/
 
 | Nome | Responsabilidade |
 |------|------------------|
-| _Nome do integrante_ | _A definir_ |
-| _Nome do integrante_ | _A definir_ |
-| _Nome do integrante_ | _A definir_ |
+| _Tauã Henrique_ | _A definir_ |
+| _Elyson de Sousa_ | _A definir_ |
+| _Israel Antunes_ | _A definir_ |
+| _Carlos Weslley_ | _A definir_ |
 
 ---
 
