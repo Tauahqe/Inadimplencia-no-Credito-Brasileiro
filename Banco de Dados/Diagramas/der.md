@@ -79,4 +79,4 @@ erDiagram
 ```
 
 > Para não deixar o diagrama muito grande, a tabela `CARTEIRA` mostra só as medidas principais.
-> As faixas de vencimento (`a_vencer_*` e `vencido_*`) estão no [dicionário de dados]([04_dicionario_dados.md]).
+> As faixas de vencimento (`a_vencer_*` e `vencido_*`) estão no [dicionário de dados]([Banco de Dados/04_dicionario_dados.md).
