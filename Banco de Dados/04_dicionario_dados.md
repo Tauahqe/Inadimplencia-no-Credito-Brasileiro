@@ -15,7 +15,7 @@ Banco **scr_inadimplencia** (SQLite), construído a partir dos arquivos mensais 
 | Unidade dos valores | Reais (R$), com duas casas decimais |
 | Arquivo do banco | `banco_de_dados/scr_inadimplencia.db` (gerado pelo `02_importar_dados.py`; não vai para o GitHub) |
 
-Diagrama entidade-relacionamento: [`diagramas/der.md`](diagramas/der.md).
+Diagrama entidade-relacionamento: [`diagramas/der.md`](Banco de Dados/Diagramas).
 
 ## 2. Tabelas de dimensão
 
