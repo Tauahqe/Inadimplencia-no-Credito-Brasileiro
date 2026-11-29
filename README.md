@@ -209,10 +209,10 @@ Projeto/
 
 | Nome | Responsabilidade |
 |------|------------------|
-| Tauã Henrique | _A definir_ |
-| Elyson de Sousa | _A definir_ |
-| Israel Antunes | _A definir_ |
-| Carlos Weslley | _A definir_ |
+| Tauã Henrique 
+| Elyson de Sousa 
+| Israel Antunes 
+| Carlos Weslley 
 
 ---
 
