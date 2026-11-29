@@ -1,6 +1,6 @@
 # Diagrama entidade-relacionamento
 
-O GitHub desenha o diagrama abaixo automaticamente ao abrir este arquivo.
+
 
 ```mermaid
 erDiagram
