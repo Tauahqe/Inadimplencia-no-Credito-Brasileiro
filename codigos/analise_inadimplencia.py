@@ -43,10 +43,10 @@ pd.set_option("display.max_colwidth", 45)
 COLUNAS = {
     "data": None,
     "uf": None,
-    "cliente": None,          # PF / PJ
+    "cliente": None,          
     "modalidade": None,
     "submodalidade": None,
-    "operacoes": None,        # numero_de_operacoes
+    "operacoes": None,       
     "carteira_ativa": None,
     "carteira_inadimplida": None,
     "carteira_vencida": None,
@@ -191,7 +191,7 @@ for i, caminho in enumerate(caminhos, start=1):
         n_menos1 = int(marca.sum())
         if cols["carteira_ativa"]:
             carteira_menos1 += float(df.loc[marca, cols["carteira_ativa"]].sum())
-        df[cols["operacoes"]] = df[cols["operacoes"]].where(~marca)  # -1 vira vazio para não distorcer somas
+        df[cols["operacoes"]] = df[cols["operacoes"]].where(~marca) 
     if cols["carteira_ativa"]:
         carteira_total += float(df[cols["carteira_ativa"]].sum())
 
