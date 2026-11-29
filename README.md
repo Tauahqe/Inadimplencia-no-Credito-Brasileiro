@@ -68,8 +68,8 @@ Foram utilizados os **12 arquivos mensais de 2025** (`scrdata_202501.csv` a `scr
 ```
 Inadimplencia-no-Credito-Brasileiro/
 │
-├── banco_de_dados/
-│   ├── diagramas/
+├── Banco de Dados/
+│   ├── Diagramas/
 │   │   └── der.md
 │   ├── 01_criar_tabelas.sql
 │   ├── 02_importar_dados.py
@@ -77,37 +77,36 @@ Inadimplencia-no-Credito-Brasileiro/
 │   └── 04_dicionario_dados.md
 │
 ├── codigos/
+│   ├── codigos/
+│   │   └── resultado_analise.txt
 │   ├── analise_inadimplencia.py
-│   ├── gerar_graficos.py
-│   └── resultado_analise.txt
+│   └── gerar_graficos.py
 │
 ├── dados/
 │   ├── scrdata_202501.csv ... scrdata_202512.csv
-│   ├── organizados/
-│   └── amostra/
+│   ├── Dados Organizados/
+│   └── Amostra/
 │
 ├── docs/
 │   └── img/
 │
-├── .gitignore
-├── README.md
-└── requirements.txt
+└── README.md
 ```
 
 ### Responsabilidade de cada diretório
 
 | Diretório / arquivo | Responsabilidade |
 |---------------------|------------------|
-| `banco_de_dados/` | Tudo o que diz respeito ao banco: criação das tabelas, importação, consultas e documentação |
-| `banco_de_dados/diagramas/` | Diagrama entidade-relacionamento do banco |
-| `banco_de_dados/01_criar_tabelas.sql` | Cria as tabelas, as visões e os índices |
-| `banco_de_dados/02_importar_dados.py` | Lê os CSVs e carrega os dados no banco `scr_inadimplencia.db` |
-| `banco_de_dados/03_consultas.sql` | Consultas que respondem às perguntas do projeto e conferem a qualidade dos dados |
-| `banco_de_dados/04_dicionario_dados.md` | Descrição de cada tabela e coluna |
+| `Banco de Dados/` | Tudo o que diz respeito ao banco: criação das tabelas, importação, consultas e documentação |
+| `Banco de Dados/Diagramas/` | Diagrama entidade-relacionamento do banco |
+| `Banco de Dados/01_criar_tabelas.sql` | Cria as tabelas, as visões e os índices |
+| `Banco de Dados/02_importar_dados.py` | Lê os CSVs e carrega os dados no banco `scr_inadimplencia.db` |
+| `Banco de Dados/03_consultas.sql` | Consultas que respondem às perguntas do projeto e conferem a qualidade dos dados |
+| `Banco de Dados/04_dicionario_dados.md` | Descrição de cada tabela e coluna |
 | `codigos/` | Scripts de análise exploratória e de geração de gráficos |
 | `dados/` | Arquivos CSV originais do SCR.data |
-| `dados/organizados/` | Tabelas de resultado geradas pela análise (taxa por modalidade, UF, cliente e evolução mensal) |
-| `dados/amostra/` | Amostra de 5.000 linhas, sorteadas de todos os meses |
+| `dados/Dados Organizados/` | Tabelas de resultado geradas pela análise (taxa por modalidade, UF, cliente e evolução mensal) |
+| `dados/Amostra/` | Amostra de 5.000 linhas, sorteadas de todos os meses |
 | `docs/img/` | Gráficos usados neste README |
 
 > O arquivo do banco (`scr_inadimplencia.db`, cerca de 500 MB) não fica no repositório. Ele é gerado pelo `02_importar_dados.py`.
@@ -116,7 +115,7 @@ Inadimplencia-no-Credito-Brasileiro/
 
 ## 5. Análise exploratória dos dados
 
-A análise foi feita com o script `codigos/analise_inadimplencia.py`, que lê os arquivos um por vez e gera o relatório `codigos/resultado_analise.txt`.
+A análise foi feita com o script `codigos/analise_inadimplencia.py`, que lê os arquivos um por vez e gera o relatório `codigos/codigos/resultado_analise.txt`.
 
 ### Visão geral
 
@@ -165,8 +164,8 @@ O banco **scr_inadimplencia** usa o modelo **estrela**: uma tabela de fatos (`ca
 | `origem` | Crédito com ou sem destinação específica |
 | `indexador` | Indexador da operação |
 
-- Diagrama entidade-relacionamento: [`banco_de_dados/diagramas/der.md`](banco_de_dados/diagramas/der.md)
-- Descrição de todas as colunas: [`banco_de_dados/04_dicionario_dados.md`](banco_de_dados/04_dicionario_dados.md)
+- Diagrama entidade-relacionamento: [`Banco de Dados/Diagramas/der.md`](Banco%20de%20Dados/Diagramas/der.md)
+- Descrição de todas as colunas: [`Banco de Dados/04_dicionario_dados.md`](Banco%20de%20Dados/04_dicionario_dados.md)
 
 ### Indicador utilizado
 
@@ -178,7 +177,7 @@ Para qualquer agrupamento (modalidade, mês, estado etc.), soma-se primeiro as c
 
 ## 7. Perguntas e resultados
 
-As consultas que geram estes resultados estão em [`banco_de_dados/03_consultas.sql`](banco_de_dados/03_consultas.sql).
+As consultas que geram estes resultados estão em [`Banco de Dados/03_consultas.sql`](Banco%20de%20Dados/03_consultas.sql).
 
 ### Pergunta 1
 
@@ -269,16 +268,16 @@ cd Inadimplencia-no-Credito-Brasileiro
 2. Instale as bibliotecas:
 
 ```bash
-pip install -r requirements.txt
+pip install pandas matplotlib
 ```
 
 3. Crie e carregue o banco de dados (leva cerca de 1 minuto):
 
 ```bash
-python banco_de_dados/02_importar_dados.py
+python "Banco de Dados/02_importar_dados.py"
 ```
 
-4. Faça as consultas: abra `banco_de_dados/scr_inadimplencia.db` no [DB Browser for SQLite](https://sqlitebrowser.org/) e execute as consultas do arquivo `banco_de_dados/03_consultas.sql`, uma por vez.
+4. Faça as consultas: abra `Banco de Dados/scr_inadimplencia.db` no [DB Browser for SQLite](https://sqlitebrowser.org/) e execute as consultas do arquivo `Banco de Dados/03_consultas.sql`, uma por vez.
 
 5. (Opcional) Gere novamente a análise exploratória e os gráficos:
 
@@ -309,4 +308,4 @@ python codigos/gerar_graficos.py
 
 ---
 
-**Projeto desenvolvido para a disciplina de Banco de Dados I.**
+**Projeto desenvolvido para a disciplina de Banco de Dados I**
