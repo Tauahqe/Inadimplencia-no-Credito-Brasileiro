@@ -14,7 +14,7 @@
 -- ANTES da marca "@@INDICES@@" para criar as tabelas, carrega os dados e só
 -- depois roda a parte DEPOIS da marca, porque criar índices com a tabela
 -- já cheia é bem mais rápido do que inserir com os índices existindo.
--
+
 
 PRAGMA foreign_keys = ON;
 
