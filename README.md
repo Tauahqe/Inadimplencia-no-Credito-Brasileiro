@@ -207,12 +207,12 @@ Projeto/
 
 ## 10. Equipe
 
-| Nome | Responsabilidade |
-|------|------------------|
-| Tauã Henrique 
-| Elyson de Sousa 
-| Israel Antunes 
-| Carlos Weslley 
+| Nome | 
+|------|
+| Tauã Henrique |
+| Elyson de Sousa |
+| Israel Antunes |
+| Carlos Weslley |
 
 ---
 
