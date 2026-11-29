@@ -1,0 +1,6 @@
+# Banco de dados gerado pelo 02_importar_dados.py (cerca de 500 MB)
+*.db
+
+# Python
+__pycache__/
+*.pyc
