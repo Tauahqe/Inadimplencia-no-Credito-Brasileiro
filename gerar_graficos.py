@@ -1,9 +1,8 @@
-# =====================================================================
+# 
 # Projeto de Banco de Dados I - Inadimplência no crédito brasileiro
 # Parte: gráficos das duas perguntas do projeto
 #
-# Este código foi feito com ajuda de IA (Claude, da Anthropic) e revisado pela equipe.
-# Link público da conversa: [colar aqui o link]
+
 #
 # O que faz:
 # 1. Lê o banco banco_de_dados/scr_inadimplencia.db (gerado pelo 02_importar_dados.py).
@@ -15,7 +14,7 @@
 #
 # Uso (na raiz do projeto): python codigos/gerar_graficos.py
 # Precisa de: pandas e matplotlib (pip install -r requirements.txt)
-# =====================================================================
+# 
 import os
 import sqlite3
 import sys
@@ -67,9 +66,7 @@ def salvar(fig, nome):
     print(f"Gráfico salvo: docs/img/{nome}")
 
 
-# ---------------------------------------------------------------------
-# Dados
-# ---------------------------------------------------------------------
+
 por_mod_mes = pd.read_sql("""
     SELECT p.mes, m.nome AS modalidade,
            SUM(c.carteira_ativa) AS ativa, SUM(c.carteira_inadimplencia) AS inad
@@ -88,9 +85,7 @@ PRIM, ULT = int(por_mod_mes["mes"].min()), int(por_mod_mes["mes"].max())   # pri
 ROTULOS = [MESES[m - 1] for m in sorted(total.index)]
 ULTIMO = len(ROTULOS) - 1
 
-# ---------------------------------------------------------------------
-# Gráfico 1 - Pergunta 1: taxa por modalidade, mês a mês
-# ---------------------------------------------------------------------
+
 ordem = (por_mod_mes[por_mod_mes["mes"] == ULT].sort_values("ativa", ascending=False)["modalidade"].tolist())
 n = len(ordem)
 colunas = 4
@@ -118,9 +113,7 @@ fig.text(0.5, 0.0, "Taxa = carteira de inadimplência ÷ carteira ativa. Cada gr
 fig.tight_layout(rect=(0, 0.02, 1, 0.98))
 salvar(fig, "p1_taxa_por_modalidade.png")
 
-# ---------------------------------------------------------------------
-# Gráfico 2 - Pergunta 2: carteira ativa total x taxa total
-# ---------------------------------------------------------------------
+
 fig, ax1 = plt.subplots(figsize=(10, 5))
 ax1.bar(ROTULOS, total["ativa"] / 1e12, color=CLARO, label="Carteira ativa (R$ trilhões)")
 ax1.set_ylabel("Carteira ativa (R$ trilhões)")
@@ -141,9 +134,7 @@ h2, l2 = ax2.get_legend_handles_labels()
 ax1.legend(h1 + h2, l1 + l2, loc="upper left", frameon=False)
 salvar(fig, "p2_carteira_e_taxa_total.png")
 
-# ---------------------------------------------------------------------
-# Gráfico 3 - Pergunta 2: inadimplência por modalidade, mês a mês (R$ bilhões)
-# ---------------------------------------------------------------------
+
 principais = (por_mod_mes[por_mod_mes["mes"] == ULT].sort_values("inad", ascending=False)["modalidade"].head(4).tolist())
 pivo = por_mod_mes.assign(grupo=por_mod_mes["modalidade"].where(por_mod_mes["modalidade"].isin(principais), "Demais modalidades"))
 pivo = pivo.groupby(["mes", "grupo"])["inad"].sum().unstack() / 1e9
@@ -162,9 +153,7 @@ for i in sorted({0, ULTIMO}):
 ax.set_ylim(0, base.max() * 1.15)
 salvar(fig, "p2_inadimplencia_por_modalidade.png")
 
-# ---------------------------------------------------------------------
-# Gráfico 4 - Pergunta 2: participação no volume x na inadimplência (dezembro)
-# ---------------------------------------------------------------------
+
 dez = por_mod_mes[por_mod_mes["mes"] == ULT].copy()  # último mês do banco
 dez["pct_carteira"] = 100 * dez["ativa"] / dez["ativa"].sum()
 dez["pct_inad"] = 100 * dez["inad"] / dez["inad"].sum()
@@ -189,9 +178,7 @@ ax.legend(frameon=False, loc="lower right")
 ax.grid(axis="y", visible=False)
 salvar(fig, "p2_participacao_volume_inadimplencia.png")
 
-# ---------------------------------------------------------------------
-# Gráfico 5 - Extra: pessoa física x pessoa jurídica
-# ---------------------------------------------------------------------
+
 pfpj = pd.read_sql("""
     SELECT p.mes, t.sigla AS tipo, SUM(c.carteira_ativa) AS ativa, SUM(c.carteira_inadimplencia) AS inad
     FROM carteira c
