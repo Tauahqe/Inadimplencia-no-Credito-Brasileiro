@@ -309,4 +309,4 @@ python codigos/gerar_graficos.py
 
 ---
 
-**Projeto desenvolvido para a disciplina de Banco de Dados I. Parte do código foi feita com ajuda de IA (Claude, da Anthropic) e revisada pela equipe.**
+**Projeto desenvolvido para a disciplina de Banco de Dados I.**
