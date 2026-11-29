@@ -1,0 +1,150 @@
+ANÁLISE EXPLORATÓRIA - INADIMPLÊNCIA NO CRÉDITO BRASILEIRO (SCR.data)
+Arquivos encontrados: 12
+
+1. ESTRUTURA E QUALIDADE (arquivo por arquivo)
+
+Colunas (nome normalizado | tipo):
+  data_base | str
+  uf | str
+  segmento | str
+  cliente | str
+  cnae_ocupacao | str
+  porte | str
+  modalidade | str
+  submodalidade | str
+  origem | str
+  indexador | str
+  numero_de_operacoes | int64
+  a_vencer_ate_90_dias | str
+  a_vencer_de_91_ate_360_dias | str
+  a_vencer_de_361_ate_1080_dias | str
+  a_vencer_de_1081_ate_1800_dias | str
+  a_vencer_de_1801_ate_5400_dias | str
+  a_vencer_acima_de_5400_dias | str
+  carteira_a_vencer | str
+  vencido_de_15_ate_90_dias | str
+  vencido_acima_de_90_dias | str
+  carteira_vencida | str
+  carteira_ativa | str
+  carteira_inadimplencia | str
+  ativo_problematico | str
+
+Colunas identificadas para a análise:
+  data: data_base
+  uf: uf
+  cliente: cliente
+  modalidade: modalidade
+  submodalidade: submodalidade
+  operacoes: numero_de_operacoes
+  carteira_ativa: carteira_ativa
+  carteira_inadimplida: carteira_inadimplencia
+  carteira_vencida: carteira_vencida
+  ativo_problematico: ativo_problematico
+
+[1/12] scrdata_202501.csv: 313638 registros | 24 colunas | duplicados: 0 | -1 em operações: 83491
+[2/12] scrdata_202502.csv: 313564 registros | 24 colunas | duplicados: 0 | -1 em operações: 83084
+[3/12] scrdata_202503.csv: 317087 registros | 24 colunas | duplicados: 0 | -1 em operações: 84465
+[4/12] scrdata_202504.csv: 318875 registros | 24 colunas | duplicados: 0 | -1 em operações: 84605
+[5/12] scrdata_202505.csv: 322164 registros | 24 colunas | duplicados: 0 | -1 em operações: 85263
+[6/12] scrdata_202506.csv: 322852 registros | 24 colunas | duplicados: 0 | -1 em operações: 85200
+[7/12] scrdata_202507.csv: 308209 registros | 24 colunas | duplicados: 0 | -1 em operações: 80818
+[8/12] scrdata_202508.csv: 309544 registros | 24 colunas | duplicados: 0 | -1 em operações: 80644
+[9/12] scrdata_202509.csv: 310955 registros | 24 colunas | duplicados: 0 | -1 em operações: 80760
+[10/12] scrdata_202510.csv: 309193 registros | 24 colunas | duplicados: 0 | -1 em operações: 80344
+[11/12] scrdata_202511.csv: 308434 registros | 24 colunas | duplicados: 0 | -1 em operações: 80048
+[12/12] scrdata_202512.csv: 310452 registros | 24 colunas | duplicados: 0 | -1 em operações: 81660
+
+Total de registros lidos: 3764967
+
+2. QUALIDADE DOS DADOS (todos os arquivos)
+Valores nulos: nenhum
+Registros totalmente duplicados (dentro de cada arquivo): 0
+Valores -1 em numero_de_operacoes: 990382 (26.31% dos registros)
+Esses registros somam 6.87% da carteira ativa total.
+(Nas somas abaixo, o -1 foi tratado como vazio para não distorcer o número de operações.)
+
+Base agregada: 30914 linhas (por data, UF, cliente, modalidade e submodalidade)
+
+3. INADIMPLÊNCIA (carteira de inadimplência / carteira ativa)
+Carteira ativa (soma de todos os meses): 83,830,052,695,694.41
+Carteira de inadimplência (soma de todos os meses): 3,200,749,763,217.23
+Taxa geral: 3.82%
+
+Por modalidade (maior taxa primeiro):
+                                                         modalidade  carteira_ativa  carteira_inadimplencia  taxa_inadimplencia_pct
+                                       Adiantamentos a depositantes    2.201301e+10            1.282119e+10                   58.24
+                                                        Empréstimos    2.916437e+13            2.171324e+12                    7.45
+                                   Direitos creditórios descontados    4.782156e+11            1.730874e+10                    3.62
+Financiamentos rurais  (ex-financiamentos rurais e agroindustriais)    9.482606e+12            3.346444e+11                    3.53
+                                                     Financiamentos    1.432465e+13            3.812505e+11                    2.66
+                                        Financiamentos imobiliários    1.590140e+13            1.898457e+11                    1.19
+                                        Financiamentos à exportação    3.863505e+12            3.230417e+10                    0.84
+                                  Financiamentos com interveniência    4.145128e+10            3.281329e+08                    0.79
+                                                    Outros créditos    8.503808e+12            5.827117e+10                    0.69
+                                          Operações de arrendamento    3.065507e+11            2.043682e+09                    0.67
+                                        Financiamentos à importação    2.524272e+11            2.157577e+08                    0.09
+                 Financiamentos de infraestrutura e desenvolvimento    1.486390e+12            3.923158e+08                    0.03
+                    Financiamentos de títulos e valores mobiliários    2.677376e+09            0.000000e+00                    0.00
+Arquivo salvo: dados/organizados/inadimplencia_por_modalidade.csv
+
+Por tipo de cliente:
+cliente  carteira_ativa  carteira_inadimplencia  taxa_inadimplencia_pct
+     PF    5.135175e+13            2.378346e+12                    4.63
+     PJ    3.247831e+13            8.224042e+11                    2.53
+Arquivo salvo: dados/organizados/inadimplencia_por_cliente.csv
+
+Por UF (10 maiores taxas):
+uf  carteira_ativa  carteira_inadimplencia  taxa_inadimplencia_pct
+MA    1.275152e+12            7.845990e+10                    6.15
+TO    6.454589e+11            3.886811e+10                    6.02
+MS    1.623484e+12            8.264959e+10                    5.09
+RR    1.712378e+11            8.691337e+09                    5.08
+GO    3.846746e+12            1.938390e+11                    5.04
+SE    5.076318e+11            2.525722e+10                    4.98
+PE    1.882964e+12            9.211316e+10                    4.89
+AP    2.053558e+11            1.000991e+10                    4.87
+AL    6.597555e+11            3.214901e+10                    4.87
+PA    1.811732e+12            8.800637e+10                    4.86
+Arquivo salvo: dados/organizados/inadimplencia_por_uf.csv
+Arquivo salvo: dados/organizados/inadimplencia_por_modalidade_cliente.csv
+
+4. EVOLUÇÃO NO TEMPO
+Meses encontrados: 12 (2025-01 a 2025-12)
+
+Total por mês (responde à pergunta 2: volume da carteira x valores inadimplidos):
+    mes  carteira_ativa  carteira_inadimplencia  taxa_inadimplencia_pct
+2025-01    6.648446e+12            2.191656e+11                    3.30
+2025-02    6.719657e+12            2.292360e+11                    3.41
+2025-03    6.781116e+12            2.313032e+11                    3.41
+2025-04    6.815431e+12            2.476071e+11                    3.63
+2025-05    6.871283e+12            2.555767e+11                    3.72
+2025-06    6.923399e+12            2.586749e+11                    3.74
+2025-07    6.940997e+12            2.727684e+11                    3.93
+2025-08    7.008632e+12            2.876827e+11                    4.10
+2025-09    7.152808e+12            2.860370e+11                    4.00
+2025-10    7.221439e+12            3.009414e+11                    4.17
+2025-11    7.302524e+12            3.062015e+11                    4.19
+2025-12    7.444321e+12            3.055554e+11                    4.10
+Arquivo salvo: dados/organizados/inadimplencia_evolucao_total.csv
+
+Taxa de inadimplência (%) por modalidade, mês a mês (responde à pergunta 1):
+mes                                                                  2025-01  2025-02  2025-03  2025-04  2025-05  2025-06  2025-07  2025-08  2025-09  2025-10  2025-11  2025-12
+modalidade                                                                                                                                                                     
+Adiantamentos a depositantes                                           58.57    57.46    53.28    55.85    55.74    55.06    63.23    62.95    53.46    57.88    59.97    66.80
+Direitos creditórios descontados                                        3.43     3.58     3.42     3.65     3.65     3.43     3.73     4.10     3.52     3.69     3.73     3.53
+Empréstimos                                                             6.84     6.94     6.83     7.19     7.37     7.47     7.74     7.93     7.63     7.79     7.72     7.73
+Financiamentos                                                          2.16     2.23     2.40     2.63     2.66     2.70     2.79     2.85     2.79     2.86     2.88     2.89
+Financiamentos com interveniência                                       1.85     1.81     1.83     1.81     0.25     0.24     0.40     0.24     0.22     0.21     0.33     0.33
+Financiamentos de infraestrutura e desenvolvimento                      0.00     0.05     0.06     0.01     0.02     0.01     0.01     0.01     0.03     0.03     0.05     0.01
+Financiamentos de títulos e valores mobiliários                         0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+Financiamentos imobiliários                                             1.17     1.20     1.26     1.28     1.29     1.15     1.15     1.19     1.16     1.18     1.22     1.08
+Financiamentos rurais  (ex-financiamentos rurais e agroindustriais)     2.24     2.39     2.35     2.57     2.66     2.75     3.42     4.19     4.28     4.89     5.28     5.08
+Financiamentos à exportação                                             0.53     0.88     0.78     0.88     1.04     0.83     0.82     0.86     0.89     1.00     0.74     0.77
+Financiamentos à importação                                             0.03     0.27     0.27     0.27     0.02     0.02     0.02     0.02     0.01     0.01     0.01     0.02
+Operações de arrendamento                                               0.48     0.47     0.47     0.57     0.56     0.77     0.76     0.68     0.59     0.87     1.08     0.66
+Outros créditos                                                         0.45     0.50     0.51     0.63     0.68     0.68     0.71     0.78     0.78     0.86     0.87     0.75
+Arquivo salvo: dados/organizados/inadimplencia_evolucao_modalidade.csv
+
+5. AMOSTRA PARA O GITHUB
+Arquivo salvo: dados/amostra/scrdata_amostra.csv (4992 linhas, sorteadas de todos os meses)
+Relatório salvo: codigos/resultado_analise.txt
